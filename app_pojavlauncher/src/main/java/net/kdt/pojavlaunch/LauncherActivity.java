@@ -179,6 +179,17 @@ public class LauncherActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        try {
+            java.io.File mcDir = new java.io.File(net.kdt.pojavlaunch.Tools.DIR_GAME_NEW);
+            if (!mcDir.exists()) mcDir.mkdirs();
+            java.io.File profFile = new java.io.File(mcDir, "launcher_profiles.json");
+            if (!profFile.exists()) {
+                String defaultProf = "{\"profiles\":{\"cypheron_1204\":{\"name\":\"Cypheron 1.20.4\",\"type\":\"custom\",\"lastVersionId\":\"1.20.4\",\"javaArgs\":\"-Xmx1200M -Xms512M\"}},\"selectedProfile\":\"cypheron_1204\"}";
+                java.io.FileWriter fw = new java.io.FileWriter(profFile);
+                fw.write(defaultProf);
+                fw.close();
+            }
+        } catch (Exception ignored) {}
         setContentView(R.layout.activity_pojav_launcher);
         FragmentManager fragmentManager = getSupportFragmentManager();
         // If we don't have a back stack root yet...
