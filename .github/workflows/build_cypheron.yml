@@ -14,7 +14,13 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Set up JDK 17
+      - name: Set up JDK 8 (for LWJGL3 GLFW)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '8'
+          distribution: 'temurin'
+
+      - name: Set up JDK 17 (Primary Android Gradle)
         uses: actions/setup-java@v4
         with:
           java-version: '17'
