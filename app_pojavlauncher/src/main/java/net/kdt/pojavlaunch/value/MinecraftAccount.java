@@ -48,7 +48,9 @@ public class MinecraftAccount {
         return accessToken.equals("0") && !username.startsWith("Demo.");
     }
 
-    public boolean isDemo() { return false; }
+    public boolean isDemo(){
+        return username.startsWith("Demo.");
+    }
     
     public void updateSkinFace() {
         updateSkinFace(profileId);
