@@ -180,16 +180,19 @@ public class LauncherActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         try {
-            java.io.File mcDir = new java.io.File(net.kdt.pojavlaunch.Tools.DIR_GAME_NEW);
-            if (!mcDir.exists()) mcDir.mkdirs();
-            java.io.File profFile = new java.io.File(mcDir, "launcher_profiles.json");
-            if (!profFile.exists()) {
-                String defaultProf = "{\"profiles\":{\"cypheron_1204\":{\"name\":\"Cypheron 1.20.4\",\"type\":\"custom\",\"lastVersionId\":\"1.20.4\",\"javaArgs\":\"-Xmx1200M -Xms512M\"}},\"selectedProfile\":\"cypheron_1204\"}";
-                java.io.FileWriter fw = new java.io.FileWriter(profFile);
-                fw.write(defaultProf);
-                fw.close();
+            java.io.File baseDir = getExternalFilesDir(null);
+            if (baseDir != null) {
+                java.io.File mcDir = new java.io.File(baseDir, ".minecraft");
+                if (!mcDir.exists()) mcDir.mkdirs();
+                java.io.File profFile = new java.io.File(mcDir, "launcher_profiles.json");
+                if (!profFile.exists()) {
+                    String json = "{\"profiles\":{\"cypheron_1204\":{\"name\":\"Cypheron 1.20.4\",\"type\":\"custom\",\"lastVersionId\":\"1.20.4\",\"javaArgs\":\"-Xmx1200M -Xms512M\"}},\"selectedProfile\":\"cypheron_1204\"}";
+                    java.io.FileOutputStream fos = new java.io.FileOutputStream(profFile);
+                    fos.write(json.getBytes("UTF-8"));
+                    fos.close();
+                }
             }
-        } catch (Exception ignored) {}
+        } catch (Throwable ignored) {}
         setContentView(R.layout.activity_pojav_launcher);
         FragmentManager fragmentManager = getSupportFragmentManager();
         // If we don't have a back stack root yet...
