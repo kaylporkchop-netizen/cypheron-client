@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "cypheron-client",
+  "version": "1.0.0",
+  "name": "Cypheron Client",
+  "description": "Custom KBM & Touch PvP/Utility Client by GLYMIE",
+  "authors": ["GLYMIE"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.cypheron.client.CypheronClientInit"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.4",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
