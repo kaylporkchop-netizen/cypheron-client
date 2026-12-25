@@ -9,7 +9,7 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
-        maven { url "https://googleapis.com" }
+        maven { url "https://maven-central.storage-download.https://googleapis.com" }
         mavenCentral()
         maven { url "https://jitpack.io" }
     }
