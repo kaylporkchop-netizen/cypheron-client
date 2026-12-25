@@ -8,7 +8,6 @@ java {
 }
 
 dependencies {
-    implementation files('libs/json-20230618.jar')
 }
 
 jar {
@@ -24,4 +23,7 @@ jar {
                 "PreMain-Class": "git.artdeell.installer_agent.Agent")
     }
     destinationDirectory.set(file("../app_pojavlauncher/src/main/assets/components/forge_installer/"))
+}
+dependencies {
+    implementation files("libs/json-20230618.jar")
 }
