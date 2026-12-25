@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://android.com"
+<RelativeLayout xmlns:android="http://https://android.com"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#0B0F17"
     android:padding="24dp">
 
-    <!-- Hidden Pojav Legacy Views so zero Java references break -->
     <LinearLayout android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone">
         <Button android:id="@+id/news_button" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
         <Button android:id="@+id/discord_button" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
@@ -13,17 +12,15 @@
         <Button android:id="@+id/share_logs_button" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
         <Button android:id="@+id/open_files_button" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
         <ImageButton android:id="@+id/edit_profile_button" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-        <net.kdt.pojavlaunch.mcVersionSpinner android:id="@+id/mc_version_spinner" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
     </LinearLayout>
 
-    <!-- Cypheron Header -->
     <LinearLayout
         android:id="@+id/cypheron_header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:gravity="center_horizontal"
-        android:layout_marginTop="28dp">
+        android:layout_marginTop="24dp">
 
         <ImageView
             android:layout_width="76dp"
@@ -44,14 +41,13 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="JAVA 1.20.4  •  FPS BOOSTED  •  BY GLYMIE"
+            android:text="JAVA EDITION  •  FPS BOOSTED  •  BY GLYMIE"
             android:textColor="#FFB300"
             android:textSize="11sp"
             android:textStyle="bold"
             android:layout_marginTop="4dp"/>
     </LinearLayout>
 
-    <!-- Center Glass Card -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -82,27 +78,42 @@
             android:singleLine="true"
             android:textSize="15sp"/>
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="VERSION PROFILE"
+            android:textColor="#8FA3BF"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:layout_marginTop="14dp"/>
+
+        <net.kdt.pojavlaunch.mcVersionSpinner
+            android:id="@+id/mc_version_spinner"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="6dp"
+            android:background="#0B0F17"/>
+
         <Button
             android:id="@+id/custom_control_button"
             android:layout_width="match_parent"
             android:layout_height="44dp"
             android:layout_marginTop="14dp"
-            android:backgroundTint="#1E293B"
+            android:background="#1E293B"
             android:text="4-FINGER HUD / CONTROLS EDITOR"
             android:textColor="#00E5FF"
             android:textSize="12sp"
             android:textStyle="bold"/>
     </LinearLayout>
 
-    <!-- Bottom Launch Button -->
     <Button
         android:id="@+id/play_button"
         android:layout_width="match_parent"
         android:layout_height="58dp"
         android:layout_alignParentBottom="true"
         android:layout_marginBottom="12dp"
-        android:backgroundTint="#00E5FF"
-        android:text="PLAY CYPHERON 1.20.4"
+        android:background="#00E5FF"
+        android:text="PLAY CYPHERON"
         android:textColor="#0B0F17"
         android:textSize="16sp"
         android:textStyle="bold"/>
