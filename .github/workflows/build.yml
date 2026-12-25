@@ -34,7 +34,7 @@ jobs:
         run: |
           mkdir -p app_pojavlauncher/src/main/assets/components/jre
           mkdir -p app_pojavlauncher/src/main/assets/components/jre-new
-          JRE_URL=$(curl -s https://api.https://github.com | grep -oE "https://[^"]*jre17-arm[^"]*\.tar\.xz" | head -n 1) && echo "DOWNLOADING: $JRE_URL" && curl -fL --retry 3 -o jre17-arm32.tar.xz "$JRE_URL"
+          JRE_URL=$(curl -s https://api.github.com/repos/PojavLauncherTeam/android-openjdk-build-multiarch/releases://github.com | grep -oE "https://[^"]*jre17-arm[^"]*\.tar\.xz" | head -n 1) && echo "DOWNLOADING: $JRE_URL" && curl -fL --retry 3 -o jre17-arm32.tar.xz "$JRE_URL"
           ls -lh jre17-arm32.tar.xz
           cp jre17-arm32.tar.xz app_pojavlauncher/src/main/assets/components/jre/universal.tar.xz
           cp jre17-arm32.tar.xz app_pojavlauncher/src/main/assets/components/jre-new/universal.tar.xz
