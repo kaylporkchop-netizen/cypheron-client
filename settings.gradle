@@ -1,16 +1,15 @@
 pluginManagement {
     repositories {
-        maven { url = 'https://googleapis.com' }
         google()
-        gradlePluginPortal()
         mavenCentral()
+        gradlePluginPortal()
     }
 }
 dependencyResolutionManagement {
     repositories {
-        maven { url = 'https://googleapis.com' }
         google()
         mavenCentral()
+        maven { url 'https://jitpack.io' }
     }
 }
 include ':app_pojavlauncher'
