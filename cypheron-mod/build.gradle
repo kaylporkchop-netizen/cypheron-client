@@ -11,7 +11,7 @@ base {
 }
 
 repositories {
-    mavenCentral()
+    maven { url "https://googleapis.com" }
     maven { url = "https://fabricmc.net" }
 }
 
