@@ -87,7 +87,7 @@
             android:textStyle="bold"
             android:layout_marginTop="14dp"/>
 
-        <net.kdt.pojavlaunch.McVersionSpinner
+        <com.kdt.mcgui.mcVersionSpinner
             android:id="@+id/mc_version_spinner"
             android:layout_width="match_parent"
             android:layout_height="46dp"
