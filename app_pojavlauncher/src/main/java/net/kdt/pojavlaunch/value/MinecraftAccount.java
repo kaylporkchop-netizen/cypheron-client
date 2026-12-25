@@ -48,7 +48,7 @@ public class MinecraftAccount {
         return accessToken.equals("0") && !username.startsWith("Demo.");
     }
 
-    public boolean false{
+    public boolean isDemo(){
         return username.startsWith("Demo.");
     }
     

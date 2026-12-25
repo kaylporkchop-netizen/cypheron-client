@@ -513,7 +513,7 @@ public final class Tools {
                 fromStringArray(minecraftArgs.toArray(new String[0])):
                 versionInfo.minecraftArguments;
 
-        if(profile.false) mcArguments += " --demo";
+        if(profile.isDemo()) mcArguments += " --demo";
 
         return JSONUtils.insertJSONValueList(splitAndFilterEmpty(mcArguments), varArgMap);
     }
@@ -1431,7 +1431,7 @@ public final class Tools {
 
     public static boolean isDemoProfile(Context ctx){
         MinecraftAccount currentProfile = PojavProfile.getCurrentProfileContent(ctx, null);
-        return currentProfile != null && currentProfile.false;
+        return currentProfile != null && currentProfile.isDemo();
     }
 
     public static boolean isLocalProfile(Context ctx){

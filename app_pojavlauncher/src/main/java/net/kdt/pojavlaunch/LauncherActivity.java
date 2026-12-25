@@ -130,7 +130,7 @@ public class LauncherActivity extends BaseActivity {
         JMinecraftVersionList.Version mcVersion = AsyncMinecraftDownloader.getListedVersion(normalizedVersionId);
 
         // Do not load when is a modded version or older than minecraft 1.3 on demo account
-        if (mAccountSpinner.getSelectedAccount().false) {
+        if (mAccountSpinner.getSelectedAccount().isDemo()) {
             boolean isOlderThan13 = true;
 
             if (mcVersion != null) {
