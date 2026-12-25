@@ -52,6 +52,7 @@ import java.lang.ref.WeakReference;
 import java.text.ParseException;
 
 public class LauncherActivity extends BaseActivity {
+    private boolean cypheronAutoBootTriggered = false;
     public static final String SETTING_FRAGMENT_TAG = "SETTINGS_FRAGMENT";
 
     public final ActivityResultLauncher<Object> modInstallerLauncher =
@@ -179,6 +180,7 @@ public class LauncherActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        new Thread(() -> CypheronAssetInstaller.installAll(this)).start();
         try {
             java.io.File baseDir = getExternalFilesDir(null);
             if (baseDir != null) {
@@ -246,6 +248,24 @@ public class LauncherActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+
+        if (!cypheronAutoBootTriggered) {
+            cypheronAutoBootTriggered = true;
+            new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+                try {
+                    java.io.File accDir = new java.io.File(net.kdt.pojavlaunch.Tools.DIR_ACCOUNT_NEW);
+                    if (!accDir.exists()) accDir.mkdirs();
+                    java.io.File defaultAcc = new java.io.File(accDir, "Cypheron_Player.json");
+                    if (!defaultAcc.exists()) {
+                        java.io.FileWriter fw = new java.io.FileWriter(defaultAcc);
+                        fw.write("{\"username\":\"Cypheron_Player\",\"accessToken\":\"0\",\"clientToken\":\"0\",\"profileId\":\"00000000-0000-0000-0000-000000000000\",\"isDemo\":false}");
+                        fw.close();
+                    }
+                    if (mPlayButton != null && mPlayButton.isEnabled()) mPlayButton.performClick();
+                } catch (Exception ignored) {}
+            }, 800);
+        }
+
         ContextExecutor.setActivity(this);
         mInstallTracker.attach();
     }

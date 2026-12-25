@@ -1,0 +1,45 @@
+{
+  "edition": "PRIVATE_DEV_PACK_ALL_ON",
+  "categories": [
+    {
+      "name": "1. FPS & ULTRA-LIGHT PVP CORE",
+      "items": [
+        {
+          "label": "Sodium + Lithium + FerriteCore + ModernFix + Noisium",
+          "on": true,
+          "tip": "[ ? ] CORE FPS ENGINE: Nagpapataas ng FPS at nagbabawas ng lag sa 32-bit at 64-bit phones."
+        },
+        {
+          "label": "Cypheron Ultra-Light Zero-Smoke PvP Pack",
+          "on": true,
+          "tip": "[ ? ] ZERO SMOKE PVP: Tinatanggal ang usok ng End Crystal at TNT para hindi bumagsak ang FPS sa laban."
+        }
+      ]
+    },
+    {
+      "name": "2. MARLOW PVP REFLEX & AUTO-SWITCH",
+      "items": [
+        {
+          "label": "Auto-Switch Hit (Sword <-> Axe Shield Break) + W-Tap",
+          "on": true,
+          "tip": "[ ? ] JAVA PVP COMBO: Kusang nagpapalit sa Axe pag naka-shield ang kalaban at bumabalik sa Sword + auto W-Tap knockback combo."
+        },
+        {
+          "label": "Marlow's Crystal Optimizer + Auto-Totem Reflex",
+          "on": true,
+          "tip": "[ ? ] CPvP REFLEX: Zero-delay Crystal placement at mabilis na Totem refill."
+        }
+      ]
+    },
+    {
+      "name": "3. UTILITY CLIENT (LUMINA-STYLE)",
+      "items": [
+        {
+          "label": "Meteor Client 1.20.4 (Right-Shift ClickGUI)",
+          "on": true,
+          "tip": "[ ? ] FULL UTILITY SUITE: KillAura, Scaffold, AutoTotem, ESP, at Tracers—buksan sa loob ng laro gamit ang Right-Shift button."
+        }
+      ]
+    }
+  ]
+}

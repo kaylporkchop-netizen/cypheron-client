@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "auto_switch_shield_breaker": true,
+  "wtap_sprint_reset": true,
+  "cpvp_one_tap_macro": true,
+  "auto_totem_reflex": true
+}

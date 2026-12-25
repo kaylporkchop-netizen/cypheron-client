@@ -1,0 +1,11 @@
+{
+  "launcher_mode": "DIRECT_BOOT_BEDROCK_STYLE",
+  "skip_login_screen": true,
+  "auto_extract_on_first_launch": true,
+  "auto_launch_minecraft": true,
+  "default_version": "1.20.4-fabric",
+  "auto_generate_username": true,
+  "username_prefix": "Cypheron_",
+  "auto_detect_input": true,
+  "close_app_on_game_exit": true
+}

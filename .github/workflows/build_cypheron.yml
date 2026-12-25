@@ -1,47 +1,27 @@
-name: Build Cypheron Client (32-bit Real Java)
-
+name: Build Cypheron Client APK (32-bit + 64-bit Universal)
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 8 (for LWJGL3 GLFW)
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
         with:
-          java-version: '8'
-          distribution: 'zulu'
-
-      - name: Set up JDK 17 (Primary Android Gradle)
+          submodules: recursive
+      - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           java-version: '17'
-          distribution: 'zulu'
-
-      - name: Accept Android SDK Licenses
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-
-      - name: Bundle 32-bit ARM JRE 17 Runtime
-        run: |
-          mkdir -p app_pojavlauncher/src/main/assets/components/jre
-          curl -fL -o jre17-arm32.tar.xz "https://github.com/PojavLauncherTeam/android-openjdk-build-multiarch/releases/download/jre17-ec28559-2022-03-11/jre17-arm-20220311-release.tar.xz" || true
-          if [ -f jre17-arm32.tar.xz ] && [ -s jre17-arm32.tar.xz ]; then
-            cp jre17-arm32.tar.xz app_pojavlauncher/src/main/assets/components/jre/universal.tar.xz
-          fi
-
-      - name: Build Cypheron 32-bit APK
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug -Pabi=armeabi-v7a --stacktrace
-
+          distribution: 'temurin'
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+      - name: Build Universal APK (armeabi-v7a + arm64-v8a)
+        run: ./gradlew assembleDebug --no-daemon
       - name: Upload Cypheron Client APK
         uses: actions/upload-artifact@v4
         with:
-          name: Cypheron-Client-32bit-RealJava
+          name: Cypheron-Client-v1.0-PrivateDev-Universal
           path: app_pojavlauncher/build/outputs/apk/debug/*.apk
