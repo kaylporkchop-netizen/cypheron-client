@@ -60,7 +60,30 @@ public class MainMenuFragment extends Fragment {
         });
         mEditProfileButton.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
 
-        mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
+        
+        android.widget.EditText userField = view.findViewById(R.id.cypheron_username_input);
+        android.content.SharedPreferences prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext());
+        if (prefs.getString("renderer", "").isEmpty()) {
+            prefs.edit().putString("renderer", "opengles2").putInt("resolutionRatio", 80).apply();
+        }
+        String savedUser = prefs.getString("cypheron_last_user", "GLYMIE");
+        if (userField != null) userField.setText(savedUser);
+
+        mPlayButton.setOnClickListener(v -> {
+            String u = (userField != null && userField.getText().toString().trim().length() > 0)
+                ? userField.getText().toString().trim() : "GLYMIE";
+            prefs.edit().putString("cypheron_last_user", u).apply();
+            try {
+                net.kdt.pojavlaunch.value.MinecraftAccount acc = new net.kdt.pojavlaunch.value.MinecraftAccount();
+                acc.username = u;
+                acc.accessToken = "0";
+                acc.clientToken = "0";
+                acc.profileId = java.util.UUID.nameUUIDFromBytes(("OfflinePlayer:" + u).getBytes()).toString();
+                acc.save(u);
+                net.kdt.pojavlaunch.prefs.LauncherPreferences.DEFAULT_PREF.edit().putString(net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_KEY_CURRENT_PROFILE, u).apply();
+            } catch (Exception ignored) {}
+            ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true);
+        });
 
         mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));
 
