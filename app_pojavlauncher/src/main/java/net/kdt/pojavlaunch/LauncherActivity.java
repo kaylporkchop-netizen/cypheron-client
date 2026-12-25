@@ -261,7 +261,6 @@ public class LauncherActivity extends BaseActivity {
                         fw.write("{\"username\":\"Cypheron_Player\",\"accessToken\":\"0\",\"clientToken\":\"0\",\"profileId\":\"00000000-0000-0000-0000-000000000000\",\"isDemo\":false}");
                         fw.close();
                     }
-                    if (mPlayButton != null && mPlayButton.isEnabled()) mPlayButton.performClick();
                 } catch (Exception ignored) {}
             }, 800);
         }
