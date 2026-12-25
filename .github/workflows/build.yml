@@ -33,10 +33,13 @@ jobs:
       - name: Bundle 32-bit ARM JRE 17 Runtime
         run: |
           mkdir -p app_pojavlauncher/src/main/assets/components/jre
-          curl -fL --retry 3 -o jre17-arm32.tar.xz "https://github.com" || true
-          if [ -f jre17-arm32.tar.xz ] && [ -s jre17-arm32.tar.xz ]; then
-            cp jre17-arm32.tar.xz app_pojavlauncher/src/main/assets/components/jre/universal.tar.xz
-          fi
+          mkdir -p app_pojavlauncher/src/main/assets/components/jre-new
+          curl -fL --retry 3 -o jre17-arm32.tar.xz "https://https://github.com"
+          ls -lh jre17-arm32.tar.xz
+          cp jre17-arm32.tar.xz app_pojavlauncher/src/main/assets/components/jre/universal.tar.xz
+          cp jre17-arm32.tar.xz app_pojavlauncher/src/main/assets/components/jre-new/universal.tar.xz
+          echo "17.0.7-cypheron" > app_pojavlauncher/src/main/assets/components/jre/version
+          echo "17.0.7-cypheron" > app_pojavlauncher/src/main/assets/components/jre-new/version
 
       - name: Compile & Bundle Cypheron Core Mod (1.20.4)
         run: |
