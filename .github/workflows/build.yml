@@ -34,7 +34,7 @@ jobs:
         run: |
           mkdir -p app_pojavlauncher/src/main/assets/components/jre
           mkdir -p app_pojavlauncher/src/main/assets/components/jre-new
-          curl -fL --retry 3 -o jre17-arm32.tar.xz "https://https://github.comPojavLauncherTeam/android-openjdk-build-multiarch/releases/download/jre17-20230529/jre17-arm-20230529-release.tar.xz"
+          curl -fL --retry 3 -o jre17-arm32.tar.xz "https://github.com/PojavLauncherTeam/android-openjdk-build-multiarch/releases/download/jre17-20230529/jre17-arm-20230529-release.tar.xz"
           ls -lh jre17-arm32.tar.xz
           cp jre17-arm32.tar.xz app_pojavlauncher/src/main/assets/components/jre/universal.tar.xz
           cp jre17-arm32.tar.xz app_pojavlauncher/src/main/assets/components/jre-new/universal.tar.xz
