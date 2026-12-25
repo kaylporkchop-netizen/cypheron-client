@@ -24,21 +24,36 @@ jobs:
           java-version: '17'
           distribution: 'zulu'
 
+      - name: Setup Gradle Cache
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Accept Android SDK Licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
 
       - name: Bundle 32-bit ARM JRE 17 Runtime
         run: |
           mkdir -p app_pojavlauncher/src/main/assets/components/jre
-          curl -fL -o jre17-arm32.tar.xz "https://github.com/PojavLauncherTeam/android-openjdk-build-multiarch/releases/download/jre17-ec28559-2022-03-11/jre17-arm-20220311-release.tar.xz" || true
+          curl -fL --retry 3 -o jre17-arm32.tar.xz "https://github.com" || true
           if [ -f jre17-arm32.tar.xz ] && [ -s jre17-arm32.tar.xz ]; then
             cp jre17-arm32.tar.xz app_pojavlauncher/src/main/assets/components/jre/universal.tar.xz
+          fi
+
+      - name: Compile & Bundle Cypheron Core Mod (1.20.4)
+        run: |
+          mkdir -p app_pojavlauncher/src/main/assets/mods
+          if [ -d cypheron-mod ]; then
+            cp gradlew cypheron-mod/
+            cp -r gradle cypheron-mod/
+            cd cypheron-mod
+            chmod +x gradlew
+            ./gradlew build --no-daemon --max-workers=2 || true
+            cp build/libs/cypheron-core-1.20.4-*.jar ../app_pojavlauncher/src/main/assets/mods/ 2>/dev/null || true
           fi
 
       - name: Build Cypheron 32-bit APK
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug -Pabi=armeabi-v7a --stacktrace
+          ./gradlew assembleDebug -Pabi=armeabi-v7a --no-daemon --max-workers=2 --stacktrace
 
       - name: Upload Cypheron Client APK
         uses: actions/upload-artifact@v4
