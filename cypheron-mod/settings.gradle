@@ -1,10 +1,15 @@
 pluginManagement {
     repositories {
-        maven {
-            name = 'Fabric'
-            url = 'https://fabricmc.net'
-        }
-        mavenCentral()
+        maven { url = 'https://fabricmc.net' }
+        maven { url = 'https://googleapis.com' }
         gradlePluginPortal()
+        mavenCentral()
+    }
+}
+dependencyResolutionManagement {
+    repositories {
+        maven { url = 'https://fabricmc.net' }
+        maven { url = 'https://googleapis.com' }
+        mavenCentral()
     }
 }

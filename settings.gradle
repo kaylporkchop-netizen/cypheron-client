@@ -1,22 +1,16 @@
 pluginManagement {
     repositories {
-        gradlePluginPortal()
-        google()
-    }
-}
-
-dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-    repositories {
+        maven { url = 'https://googleapis.com' }
         google()
         mavenCentral()
-        maven { url "https://jitpack.io" }
+        gradlePluginPortal()
     }
 }
-
-rootProject.name='PojavLauncher'
-include ':jre_lwjgl3glfw'
+dependencyResolutionManagement {
+    repositories {
+        maven { url = 'https://googleapis.com' }
+        google()
+        mavenCentral()
+    }
+}
 include ':app_pojavlauncher'
-
-include ':arc_dns_injector'
-include ':forge_installer'
