@@ -4,20 +4,23 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.AssetManager;
 import androidx.preference.PreferenceManager;
+import net.kdt.pojavlaunch.multirt.MultiRTUtils;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 import java.io.*;
 
 public class CypheronAssetInstaller {
-    public static void installAll(Context ctx) {
+    public static void installAll(final Context ctx) {
         try {
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(ctx);
-            if (!prefs.getBoolean("cypheron_v1_init", false)) {
-                prefs.edit()
-                    .putString("renderer", "opengles2")
-                    .putInt("resolutionRatio", 80)
-                    .putInt("allocation", 512)
-                    .putBoolean("cypheron_v1_init", true)
-                    .apply();
-            }
+            prefs.edit()
+                .putString("renderer", "opengles2")
+                .putInt("resolutionRatio", 80)
+                .putInt("allocation", 512)
+                .putString("defaultRuntime", "Internal-17")
+                .apply();
+
+            LauncherPreferences.PREF_RAM_ALLOCATION = 512;
+            LauncherPreferences.PREF_DEFAULT_RUNTIME = "Internal-17";
 
             File mcDir = new File(Tools.DIR_GAME_NEW);
             if (!mcDir.exists()) mcDir.mkdirs();
@@ -33,6 +36,22 @@ public class CypheronAssetInstaller {
             copyFolder(ctx.getAssets(), "cypheron_mods", new File(mcDir, "mods"));
             copyFolder(ctx.getAssets(), "cypheron_packs", new File(mcDir, "resourcepacks"));
             copyFolder(ctx.getAssets(), "cypheron_config", mcDir);
+
+            new Thread(() -> {
+                try {
+                    File rtDir = new File(Tools.MULTIRT_HOME, "Internal-17");
+                    if (!rtDir.exists() || rtDir.list() == null || rtDir.list().length == 0) {
+                        String nativeDir = ctx.getApplicationInfo().nativeLibraryDir;
+                        try (InputStream is = ctx.getAssets().open("components/jre/universal.tar.xz")) {
+                            MultiRTUtils.installRuntimeNamed(nativeDir, is, "Internal-17");
+                            MultiRTUtils.postPrepare("Internal-17");
+                            MultiRTUtils.forceReread("Internal-17");
+                        }
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }).start();
         } catch (Exception e) {
             e.printStackTrace();
         }
